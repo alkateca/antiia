@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Sem IA no Google",
+  "version": "1.0",
+  "description": "Remove automaticamente resultados de IA nas buscas do Google.",
+  "action": {
+    "default_icon": {
+      "16": "images/icon-16.png",
+      "32": "images/icon-32.png"
+    }
+  },
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png"
+  },
+  "permissions": [
+    "tabs" 
+  ],
+  "background": {
+    "service_worker": "main.js"
+  }
+}
