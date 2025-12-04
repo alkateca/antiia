@@ -1,12 +1,22 @@
-const AI_FILTER_PARAMETER = "&udm=14"; 
+const AI_FILTER_TERM = " -IA"; 
 
 chrome.tabs.onUpdated.addListener(function(tabId, changeInfo, tab) {
+
   if (tab.url && tab.url.startsWith('https://www.google.com/search')) {
+    
     let url = new URL(tab.url);
     
-    if (!url.searchParams.has('udm') || url.searchParams.get('udm') !== '14') {
+    let queryParam = url.searchParams.get('q'); 
+
+
+    if (queryParam && !queryParam.endsWith(AI_FILTER_TERM)) {
       
-      url.searchParams.set('udm', '14');
+
+      const newQuery = queryParam + AI_FILTER_TERM;
+      
+
+      url.searchParams.set('q', newQuery);
+
 
       const newUrl = url.toString();
       
